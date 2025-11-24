@@ -1,0 +1,45 @@
+radio_dir: Z:\20240824-QuanKai
+ml_models: 
+  - LR
+  - SVM
+  - RandomForest
+  - ExtraTrees
+  - XGBoost
+  - LightGBM
+#   - MLP
+extractor_settings: custom_settings/exampleCT.yaml
+label_file: split_info/label-RND-2.csv
+# label_file: group.csv
+auto__label_file: 
+  - split_info/label-RND-0.csv
+  - split_info/label-RND-1.csv
+  - split_info/label-RND-2.csv
+  - split_info/label-RND-3.csv
+  - split_info/label-RND-4.csv
+  - split_info/label-RND-5.csv
+  - split_info/label-RND-6.csv
+  - split_info/label-RND-7.csv
+  - split_info/label-RND-8.csv
+  - split_info/label-RND-9.csv
+clinic_file: Y:\20240824-QuanKai\Clinical.csv
+ilabel_mapping:
+  0: sensitivity
+  1: non-sensitivity
+label_mapping:
+  0: "<=20%"
+  1: ">20%"
+subsets: [train, test]
+summary_models: [Clinical, Radiomics, Thickness, Habitat, Combined]
+modals: [ROI1, ROI5]
+sel_model:
+  Clinical: LR
+  Thickness: SVM
+  Radiomics: XGBoost
+  Habitat: XGBoost
+# 'Acc', 'AUC', '95% CI', 'Sensitivity', 'Specificity', 'PPV', 'NPV'
+metric_spec: AUC
+metric_spec_ids: 
+metric_spec_agg: mean
+display_metric: True
+DISABLE_VIDEO: True
+use_youden: True
